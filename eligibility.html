@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Check Eligibility - AgroConnect</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    function checkEligibility() {
+      const category = document.getElementById('category').value;
+      const area = parseFloat(document.getElementById('area').value);
+      const resultDiv = document.getElementById('eligibility-result');
+
+      if (!category || isNaN(area)) {
+        resultDiv.innerText = "Please fill all fields correctly.";
+        resultDiv.style.backgroundColor = "#ffe0e0";
+        resultDiv.style.border = "1px solid #d32f2f";
+        return;
+      }
+
+      let message = "";
+      if (category === 'Machinery' && area >= 2) {
+        message = "You are eligible for Machinery subsidy!";
+      } else if (category === 'Fertilizer') {
+        message = "You are eligible for Fertilizer subsidy!";
+      } else if (category === 'Seeds') {
+        message = "You are eligible for Seeds subsidy!";
+      } else {
+        message = "Sorry, you are not eligible for this subsidy.";
+      }
+
+      resultDiv.innerText = message;
+      resultDiv.style.backgroundColor = "#e0ffe0";
+      resultDiv.style.border = "1px solid #2a7f2a";
+    }
+  </script>
+</head>
+<body>
+
+<header>
+  <div class="container header-container">
+    <h1>AgroConnect</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="subsidy.html">Subsidy</a>
+      <a href="eligibility.html">Eligibility</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="container">
+  <h2>Check Your Subsidy Eligibility</h2>
+
+  <div class="eligibility-form">
+    <label for="category">Select Product Category:</label>
+    <select id="category">
+      <option value="">--Select--</option>
+      <option value="Machinery">Machinery</option>
+      <option value="Fertilizer">Fertilizer</option>
+      <option value="Seeds">Seeds</option>
+    </select>
+
+    <label for="area">Farm Area (in acres):</label>
+    <input type="number" id="area" placeholder="Enter your farm area">
+
+    <button onclick="checkEligibility()">Check Eligibility</button>
+
+    <div id="eligibility-result" class="eligibility-result"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>&copy; 2025 AgroConnect. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
+

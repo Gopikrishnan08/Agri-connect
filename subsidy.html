@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subsidy Schemes - AgroConnect</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // -------------------- Subsidy Data --------------------
+    const subsidies = [
+      { id: 1, category: "Machinery", title: "Tractor Subsidy", percent: "20%", description: "Eligible farmers can avail discount on new tractors.", image: "images/tractor x.png" },
+      { id: 2, category: "Fertilizer", title: "Fertilizer Subsidy", percent: "15%", description: "Subsidy on certified fertilizers to improve crop yield.", image: "images/fertilizer.png" },
+      { id: 3, category: "Seeds", title: "Seed Subsidy", percent: "10%", description: "Support for purchasing certified seeds for farmers.", image: "images/seed.png" }
+    ];
+
+    // -------------------- Helper: Get URL Param --------------------
+    function getQueryParam(param) {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get(param);
+    }
+
+    // -------------------- Render Subsidies --------------------
+    function renderSubsidies() {
+      const categoryParam = getQueryParam("category");
+      const container = document.getElementById("subsidy-container");
+      container.innerHTML = "";
+
+      subsidies.forEach(subsidy => {
+        const div = document.createElement("div");
+        div.className = "scheme";
+        if(categoryParam && subsidy.category === categoryParam) {
+          div.classList.add("highlight"); // Highlight relevant subsidy
+        }
+        div.innerHTML = `
+          <img src="${subsidy.image}" alt="${subsidy.title}">
+          <h4>${subsidy.title}</h4>
+          <p>Subsidy: ${subsidy.percent}</p>
+          <p>${subsidy.description}</p>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    window.onload = renderSubsidies;
+  </script>
+</head>
+<body>
+
+<header>
+  <div class="container header-container">
+    <h1>AgroConnect</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="subsidy.html">Subsidy</a>
+      <a href="eligibility.html">Eligibility</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="container">
+  <h2>Government Subsidy Schemes</h2>
+  <div id="subsidy-container" class="grid">
+    <!-- Subsidy cards will be rendered dynamically -->
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>&copy; 2025 AgroConnect. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

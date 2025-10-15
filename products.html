@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products - AgroConnect</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<header>
+  <div class="container header-container">
+    <h1>AgroConnect</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="subsidy.html">Subsidy</a>
+      <a href="eligibility.html">Eligibility</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="container products-section">
+  <h2>Our Products & Machinery</h2>
+
+  <!-- Search & Category Filters -->
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search product...">
+    <button onclick="filterProducts('All')">All</button>
+    <button onclick="filterProducts('Machinery')">Machinery</button>
+    <button onclick="filterProducts('Fertilizer')">Fertilizer</button>
+    <button onclick="filterProducts('Seeds')">Seeds</button>
+  </div>
+
+  <!-- Products Grid -->
+  <div id="products-container" class="grid"></div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>&copy; 2025 AgroConnect. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  // ---------------------- Sample Products ----------------------
+  const products = [
+    { id: 1, name: "Tractor Model X", category: "Machinery", image: "images/tractor x.png", price: 500000, subsidy: "20%", description: "Powerful tractor for large farms." },
+    { id: 2, name: "Tractor Model Y", category: "Machinery", image: "images/tractor y.png", price: 550000, subsidy: "25%", description: "Advanced features for modern agriculture." },
+    { id: 3, name: "Fertilizer Pack", category: "Fertilizer", image: "images/fertilizer.png", price: 500, subsidy: null, description: "High quality fertilizer for better yield." },
+    { id: 4, name: "Seeds Pack", category: "Seeds", image: "images/seed.png", price: 200, subsidy: "15%", description: "Certified seeds for healthy crops." }
+  ];
+
+  let filteredProducts = [...products];
+
+  function renderProducts() {
+    const container = document.getElementById("products-container");
+    container.innerHTML = "";
+
+    filteredProducts.forEach(product => {
+      const div = document.createElement("div");
+      div.className = "product";
+      div.innerHTML = `
+        <img src="${product.image}" alt="${product.name}">
+        <h3>${product.name}</h3>
+        <p>Price: ₹${product.price}</p>
+        <p>Subsidy: ${product.subsidy ? product.subsidy : "No Subsidy"}</p>
+        <p>${product.description}</p>
+        <button onclick="goToSubsidy(${product.id})">View Details</button>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  function filterProducts(category) {
+    filteredProducts = category === "All" ? [...products] : products.filter(p => p.category === category);
+    renderProducts();
+  }
+
+  document.getElementById("searchInput").addEventListener("input", function() {
+    const search = this.value.toLowerCase();
+    filteredProducts = products.filter(p => p.name.toLowerCase().includes(search));
+    renderProducts();
+  });
+
+  function goToSubsidy(id) {
+    const product = products.find(p => p.id === id);
+    window.location.href = `subsidy.html?category=${product ? product.category : ''}`;
+  }
+
+  window.onload = renderProducts;
+</script>
+
+</body>
+</html>
